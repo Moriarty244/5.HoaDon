@@ -1,0 +1,37 @@
+0:50:03 Tab5 StartNav24 #typed
+0:50:03 Tab5 FinishNav24
+0:50:03 Tab5 PageLoad
+0:50:05 Tab5 StartNav25 #typed
+0:50:05 Tab5 FinishNav25
+0:50:05 Tab5 PageLoad
+0:50:09 Tab5 StartNav26 #typed
+0:50:09 Tab5 FinishNav26
+0:50:09 Tab5 PageLoad
+0:50:10 Tab5 StartNav27 #typed
+0:50:10 Tab5 FinishNav27
+0:50:10 Tab5 PageLoad
+0:50:14 Tab5 StartNav28 #typed
+0:50:14 Tab5 FinishNav28
+0:50:14 Tab5 PageLoad
+0:50:17 Tab5 StartNav29 #typed
+0:50:17 Tab5 FinishNav29
+0:50:17 Tab5 PageLoad
+0:50:22 Tab4 StartNav30 #typed
+0:50:22 Tab4 FinishNav30
+0:50:22 Tab4 PageLoad
+0:50:27 Tab4 StartNav31 #typed
+0:50:27 Tab4 FinishNav31
+0:50:27 Tab4 PageLoad
+0:50:30 Tab4 StartNav32 #typed
+0:50:30 Tab4 FinishNav32
+0:50:30 Tab4 PageLoad
+0:50:33 Tab4 StartNav33 #typed
+0:50:33 Tab4 FinishNav33
+0:50:33 Tab4 PageLoad
+0:50:38 Tab5 StartNav34 #typed
+0:50:38 Tab5 FinishNav34
+0:50:38 Tab5 PageLoad
+0:50:40 Tab5 StartNav35 #typed
+0:50:40 Tab5 FinishNav35
+0:50:40 Tab5 PageLoad
+2:37:57 Microsoft.UnloadController.IsUnclosableApp_IsNotWebApp

@@ -1,0 +1,39 @@
+import java.time.LocalDate;
+import java.util.ArrayList;
+
+public class Main {
+    public static void main(String[] args) {
+        // 1. Tạo dữ liệu Phòng
+        Phong phongVIP = new Phong();
+        phongVIP.gia = 500000; // 500k/ngày
+
+        // 2. Tạo dữ liệu Dịch vụ
+        DichVu nuocUong = new DichVu();
+        nuocUong.gia = 20000;
+        DichVu giatUi = new DichVu();
+        giatUi.gia = 50000;
+
+        // 3. Tạo dữ liệu Đặt phòng
+        DatPhong dp = new DatPhong();
+        // Giả sử khách ở 3 ngày (từ mùng 1 đến mùng 4)
+        dp.ngayNhan = LocalDate.of(2023, 10, 1); 
+        dp.ngayTra = LocalDate.of(2023, 10, 4);  
+        dp.phong = phongVIP;
+        
+        // Thêm dịch vụ vào danh sách
+        dp.danhSachDichVu = new ArrayList<>();
+        dp.danhSachDichVu.add(nuocUong);
+        dp.danhSachDichVu.add(giatUi);
+
+        // 4. Gọi HoaDonService để tính toán và tạo hóa đơn
+        HoaDonService service = new HoaDonService();
+        HoaDon hd = service.taoHoaDon(dp);
+
+        // 5. In kết quả ra màn hình (Console)
+        System.out.println("--- KẾT QUẢ TÍNH TIỀN ---");
+        System.out.println("Số ngày ở: " + (dp.ngayTra.toEpochDay() - dp.ngayNhan.toEpochDay()) + " ngày");
+        System.out.println("Giá phòng/ngày: " + dp.phong.gia);
+        System.out.println("Tổng tiền dịch vụ: " + (nuocUong.gia + giatUi.gia));
+        System.out.println("=> TỔNG TIỀN HÓA ĐƠN: " + hd.tongTien);
+    }
+}

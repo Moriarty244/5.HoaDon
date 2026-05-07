@@ -1,0 +1,57 @@
+import java.time.LocalDate;
+import java.util.List;
+
+// ==========================================
+// CLASS CHÍNH BẮT BUỘC THEO ĐÚNG YÊU CẦU
+// ==========================================
+public class HoaDonService {
+    // Các biến bắt buộc phải có theo yêu cầu bằng chữ của bạn
+    public String maHoaDon;
+    public DatPhong datPhong;
+    public double tongTien;
+
+    // Code xử lý nghiệp vụ y hệt như trong hình ảnh đính kèm
+    public double tinhTien(DatPhong dp) {
+        long soNgay = dp.ngayTra.toEpochDay() - dp.ngayNhan.toEpochDay();
+        double tienPhong = soNgay * dp.phong.gia;
+
+        double tienDV = 0;
+        for (DichVu dv : dp.danhSachDichVu) {
+            tienDV += dv.gia;
+        }
+
+        return tienPhong + tienDV;
+    }
+
+    public HoaDon taoHoaDon(DatPhong dp) {
+        HoaDon hd = new HoaDon();
+        hd.datPhong = dp;
+        hd.tongTien = tinhTien(dp);
+        return hd;
+    }
+}
+
+// ==========================================
+// CÁC CLASS PHỤ TRỢ (Để Eclipse không báo lỗi)
+// ==========================================
+
+class HoaDon {
+    public String maHoaDon;
+    public DatPhong datPhong;
+    public double tongTien;
+}
+
+class DatPhong {
+    public LocalDate ngayNhan; // Sử dụng LocalDate để có hàm toEpochDay()
+    public LocalDate ngayTra;
+    public Phong phong;
+    public List<DichVu> danhSachDichVu; // Danh sách dịch vụ để dùng vòng lặp for-each
+}
+
+class Phong {
+    public double gia;
+}
+
+class DichVu {
+    public double gia;
+}
